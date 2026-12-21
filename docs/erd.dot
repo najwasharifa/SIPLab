@@ -1,0 +1,50 @@
+digraph ERD {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.5; ranksep=0.9;
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=crow, arrowtail=none, dir=both, arrowtail=tee];
+
+  petugas [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+  <TR><TD BGCOLOR="#D0D7E5" COLSPAN="2"><B>petugas</B></TD></TR>
+  <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><U>id</U> INT AI</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">username VARCHAR(30) UQ</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">password CHAR(64)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">nama VARCHAR(100)</TD></TR></TABLE>>];
+
+  anggota [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+  <TR><TD BGCOLOR="#D0D7E5" COLSPAN="2"><B>anggota</B></TD></TR>
+  <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><U>id</U> INT AI</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">jenis ENUM(MAHASISWA,DOSEN)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">nama VARCHAR(100)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">no_hp VARCHAR(15)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">nomor_induk VARCHAR(20) UQ</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">prodi_unit VARCHAR(100)</TD></TR></TABLE>>];
+
+  alat [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+  <TR><TD BGCOLOR="#F5DFC0" COLSPAN="2"><B>alat</B></TD></TR>
+  <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><U>kode</U> VARCHAR(20)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">nama VARCHAR(100)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">stok INT (&gt;= 0)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">jenis ENUM(ELEKTRONIK,NONELEKTRONIK)</TD></TR></TABLE>>];
+
+  peminjaman [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+  <TR><TD BGCOLOR="#CFE8D5" COLSPAN="2"><B>peminjaman</B></TD></TR>
+  <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><U>no</U> VARCHAR(20)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">tanggal DATE</TD></TR>
+  <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_anggota INT</TD></TR>
+  <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_petugas INT</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">status ENUM(DIPINJAM,KEMBALI)</TD></TR></TABLE>>];
+
+  detail [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+  <TR><TD BGCOLOR="#CFE8D5" COLSPAN="2"><B>detail_peminjaman</B></TD></TR>
+  <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><U>id</U> INT AI</TD></TR>
+  <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">no_peminjaman VARCHAR(20)</TD></TR>
+  <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">kode_alat VARCHAR(20)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">jumlah INT (&gt; 0)</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">tgl_kembali DATE NULL</TD></TR>
+  <TR><TD></TD><TD ALIGN="LEFT">denda INT</TD></TR></TABLE>>];
+
+  anggota -> peminjaman [label="1 : N"];
+  petugas -> peminjaman [label="1 : N"];
+  peminjaman -> detail [label="1 : N"];
+  alat -> detail [label="1 : N"];
+}

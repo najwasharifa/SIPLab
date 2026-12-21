@@ -1,0 +1,110 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R ] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3369 >>
+stream
+BT /F1 9 Tf 249.20 791.89 Td (Laboratorium - SIPLab) Tj ET
+BT /F2 15 Tf 188.84 771.89 Td (BUKTI PEMINJAMAN ALAT) Tj ET
+1.20 w 50.00 759.89 m 545.28 759.89 l S
+BT /F2 10 Tf 50.00 739.89 Td (No. Transaksi) Tj ET
+BT /F1 10 Tf 160.00 739.89 Td (: PJ-20261205-001) Tj ET
+BT /F2 10 Tf 50.00 724.89 Td (Tanggal Pinjam) Tj ET
+BT /F1 10 Tf 160.00 724.89 Td (: 2026-12-05) Tj ET
+BT /F2 10 Tf 50.00 709.89 Td (Jatuh Tempo) Tj ET
+BT /F1 10 Tf 160.00 709.89 Td (: 2026-12-12) Tj ET
+BT /F2 10 Tf 50.00 694.89 Td (Anggota) Tj ET
+BT /F1 10 Tf 160.00 694.89 Td (: Dr. Budi Santoso \(0612345678\)) Tj ET
+BT /F2 10 Tf 50.00 679.89 Td (Jenis Anggota) Tj ET
+BT /F1 10 Tf 160.00 679.89 Td (: DOSEN) Tj ET
+BT /F2 10 Tf 50.00 664.89 Td (Petugas) Tj ET
+BT /F1 10 Tf 160.00 664.89 Td (: Petugas Laboratorium) Tj ET
+BT /F2 10 Tf 50.00 649.89 Td (Status) Tj ET
+BT /F1 10 Tf 160.00 649.89 Td (: KEMBALI) Tj ET
+0.85 g 50.00 612.89 495.28 18.00 re f 0 g
+0.50 w 50.00 630.89 m 545.28 630.89 l S
+0.50 w 50.00 612.89 m 545.28 612.89 l S
+0.50 w 50.00 630.89 m 50.00 612.89 l S
+0.50 w 74.52 630.89 m 74.52 612.89 l S
+0.50 w 128.46 630.89 m 128.46 612.89 l S
+0.50 w 255.96 630.89 m 255.96 612.89 l S
+0.50 w 358.94 630.89 m 358.94 612.89 l S
+0.50 w 403.07 630.89 m 403.07 612.89 l S
+0.50 w 476.63 630.89 m 476.63 612.89 l S
+0.50 w 545.28 630.89 m 545.28 612.89 l S
+BT /F2 9 Tf 54.00 622.89 Td (No) Tj ET
+BT /F2 9 Tf 78.52 622.89 Td (Kode) Tj ET
+BT /F2 9 Tf 132.46 622.89 Td (Nama Alat) Tj ET
+BT /F2 9 Tf 259.96 622.89 Td (Jenis) Tj ET
+BT /F2 9 Tf 362.94 622.89 Td (Jumlah) Tj ET
+BT /F2 9 Tf 407.07 622.89 Td (Tgl Kembali) Tj ET
+BT /F2 9 Tf 480.63 622.89 Td (Denda) Tj ET
+0.50 w 50.00 612.89 m 545.28 612.89 l S
+0.50 w 50.00 594.89 m 545.28 594.89 l S
+0.50 w 50.00 612.89 m 50.00 594.89 l S
+0.50 w 74.52 612.89 m 74.52 594.89 l S
+0.50 w 128.46 612.89 m 128.46 594.89 l S
+0.50 w 255.96 612.89 m 255.96 594.89 l S
+0.50 w 358.94 612.89 m 358.94 594.89 l S
+0.50 w 403.07 612.89 m 403.07 594.89 l S
+0.50 w 476.63 612.89 m 476.63 594.89 l S
+0.50 w 545.28 612.89 m 545.28 594.89 l S
+BT /F1 9 Tf 54.00 604.89 Td (1) Tj ET
+BT /F1 9 Tf 78.52 604.89 Td (ALT-002) Tj ET
+BT /F1 9 Tf 132.46 604.89 Td (Osiloskop) Tj ET
+BT /F1 9 Tf 259.96 604.89 Td (ELEKTRONIK) Tj ET
+BT /F1 9 Tf 394.07 604.89 Td (1) Tj ET
+BT /F1 9 Tf 407.07 604.89 Td (2026-12-14) Tj ET
+BT /F1 9 Tf 502.78 604.89 Td (Rp10.000) Tj ET
+0.50 w 50.00 594.89 m 545.28 594.89 l S
+0.50 w 50.00 576.89 m 545.28 576.89 l S
+0.50 w 50.00 594.89 m 50.00 576.89 l S
+0.50 w 74.52 594.89 m 74.52 576.89 l S
+0.50 w 128.46 594.89 m 128.46 576.89 l S
+0.50 w 255.96 594.89 m 255.96 576.89 l S
+0.50 w 358.94 594.89 m 358.94 576.89 l S
+0.50 w 403.07 594.89 m 403.07 576.89 l S
+0.50 w 476.63 594.89 m 476.63 576.89 l S
+0.50 w 545.28 594.89 m 545.28 576.89 l S
+BT /F1 9 Tf 54.00 586.89 Td (2) Tj ET
+BT /F1 9 Tf 78.52 586.89 Td (ALT-005) Tj ET
+BT /F1 9 Tf 132.46 586.89 Td (Kabel Jumper) Tj ET
+BT /F1 9 Tf 259.96 586.89 Td (NONELEKTRONIK) Tj ET
+BT /F1 9 Tf 394.07 586.89 Td (3) Tj ET
+BT /F1 9 Tf 407.07 586.89 Td (2026-12-14) Tj ET
+BT /F1 9 Tf 502.78 586.89 Td (Rp12.000) Tj ET
+BT /F2 10 Tf 50.00 558.89 Td (Total unit) Tj ET
+BT /F1 10 Tf 160.00 558.89 Td (: 4) Tj ET
+BT /F2 10 Tf 50.00 543.89 Td (Total denda) Tj ET
+BT /F1 10 Tf 160.00 543.89 Td (: Rp22.000) Tj ET
+BT /F1 8 Tf 50.00 30.00 Td (Dicetak: 2026-12-18 14:19) Tj ET
+BT /F1 8 Tf 484.38 30.00 Td (Halaman 1 dari 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000116 00000 n 
+0000000213 00000 n 
+0000000315 00000 n 
+0000000457 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3877
+%%EOF

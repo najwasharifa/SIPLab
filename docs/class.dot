@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=BT; newrank=true; fontname="Helvetica"; nodesep=0.35; ranksep=0.6;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Anggota [label="{«abstract»\nAnggota|- id: int\l- nama: String\l- noHp: String\l|+ getBatasPinjam(): int \{abstract\}\l+ getLamaPinjam(): int \{abstract\}\l+ getJenis(): String \{abstract\}\l+ getNomorInduk(): String \{abstract\}\l+ getProdiUnit(): String \{abstract\}\l}", fillcolor="#E8F0FE"];
+  Mahasiswa [label="{Mahasiswa|- nim: String\l- prodi: String\l|+ getBatasPinjam(): int «override» = 2\l+ getLamaPinjam(): int «override» = 3\l}"];
+  Dosen [label="{Dosen|- nidn: String\l- unit: String\l|+ getBatasPinjam(): int «override» = 5\l+ getLamaPinjam(): int «override» = 7\l}"];
+
+  Alat [label="{«abstract»\nAlat|- kode: String\l- nama: String\l- stok: int\l|+ hitungDenda(hari: int, jumlah: int): int \{abstract\}\l+ getJenis(): String \{abstract\}\l}", fillcolor="#FEF3E0"];
+  AlatElektronik [label="{AlatElektronik|+ TARIF_PER_HARI = 5000\l|+ hitungDenda(hari, jumlah): int «override»\l}"];
+  AlatNonElektronik [label="{AlatNonElektronik|+ TARIF_PER_HARI = 2000\l|+ hitungDenda(hari, jumlah): int «override»\l}"];
+
+  Petugas [label="{Petugas|- id: int\l- username: String\l- password: String\l- nama: String\l}"];
+  Peminjaman [label="{Peminjaman|- no: String\l- tanggal: LocalDate\l- status: String\l- detail: List\<DetailPeminjaman\>\l|+ tambahDetail(alat: Alat, jumlah: int)\l+ getJatuhTempo(): LocalDate\l+ kembalikan(tgl: LocalDate)\l+ getTotalDenda(): int\l}", fillcolor="#E6F4EA"];
+  Detail [label="{DetailPeminjaman|- id: int\l- jumlah: int\l- tglKembali: LocalDate\l- denda: int\l|+ kembalikan(tgl, hariTerlambat)\l}", fillcolor="#E6F4EA"];
+
+  Mahasiswa -> Anggota [arrowhead=empty];
+  Dosen -> Anggota [arrowhead=empty];
+  AlatElektronik -> Alat [arrowhead=empty];
+  AlatNonElektronik -> Alat [arrowhead=empty];
+
+  // aggregation: diamond kosong di sisi Peminjaman
+  Peminjaman -> Anggota [arrowhead=none, arrowtail=odiamond, dir=both, label="1 anggota\n(aggregation)", taillabel=""];
+  Peminjaman -> Petugas [arrowhead=vee, label="1 petugas\n(association)"];
+  // composition: diamond hitam di sisi Peminjaman
+  Peminjaman -> Detail [arrowhead=none, arrowtail=diamond, dir=both, label="1..* detail\n(composition)"];
+  Detail -> Alat [arrowhead=vee, label="alat\n(association)"];
+}
