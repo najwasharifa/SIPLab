@@ -2,6 +2,7 @@ package id.ac.umk.siplab.dao;
 
 import id.ac.umk.siplab.model.*;
 import id.ac.umk.siplab.util.Koneksi;
+import id.ac.umk.siplab.util.TransaksiJdbc;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,13 +30,21 @@ public class AnggotaDao implements Dao<Anggota> {
 
     @Override
     public void ubah(Anggota a) throws SQLException {
-        String sql = "UPDATE anggota SET nama=?,no_hp=?,jenis=?,nim=?,prodi=?,nidn=?,unit=? WHERE id=?";
-        try (Connection c = Koneksi.buka(); PreparedStatement ps = c.prepareStatement(sql)) {
-            isiData(ps, 1, a);
-            ps.setString(8, a.getId());
-            // MySQL may report zero when an update does not change values.
-            ps.executeUpdate();
-        }
+        TransaksiJdbc.jalankan(Koneksi.buka(), c -> {
+            Anggota lama = new PeminjamanDao().kunciAnggota(c, a.getId());
+            if (lama.getClass() != a.getClass()) {
+                try (PreparedStatement ps = c.prepareStatement("SELECT no FROM peminjaman WHERE anggota_id=? LIMIT 1")) {
+                    ps.setString(1,a.getId());
+                    try (ResultSet r=ps.executeQuery()) {
+                        if(r.next()) throw new IllegalArgumentException("Jenis anggota tidak dapat diubah setelah memiliki transaksi.");
+                    }
+                }
+            }
+            try (PreparedStatement ps=c.prepareStatement("UPDATE anggota SET nama=?,no_hp=?,jenis=?,nim=?,prodi=?,nidn=?,unit=? WHERE id=?")) {
+                isiData(ps,1,a);ps.setString(8,a.getId());ps.executeUpdate();
+            }
+            return null;
+        });
     }
 
     @Override

@@ -2,6 +2,7 @@ package id.ac.umk.siplab.dao;
 
 import id.ac.umk.siplab.model.*;
 import id.ac.umk.siplab.util.Koneksi;
+import id.ac.umk.siplab.util.TransaksiJdbc;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,15 +32,22 @@ public class AlatDao implements Dao<Alat> {
 
     @Override
     public void ubah(Alat a) throws SQLException {
-        try (Connection c = Koneksi.buka();
-             PreparedStatement ps = c.prepareStatement(
-                     "UPDATE alat SET nama=?,jenis=?,stok=? WHERE kode=?")) {
-            ps.setString(1, a.getNama());
-            ps.setString(2, jenis(a));
-            ps.setInt(3, a.getStok());
-            ps.setString(4, a.getKode());
-            ps.executeUpdate();
-        }
+        TransaksiJdbc.jalankan(Koneksi.buka(), c -> {
+            Alat lama = new PeminjamanDao().kunciAlat(c, a.getKode());
+            if (!jenis(lama).equals(jenis(a))) {
+                try (PreparedStatement ps = c.prepareStatement("SELECT kode_alat FROM detail_peminjaman WHERE kode_alat=? LIMIT 1")) {
+                    ps.setString(1, a.getKode());
+                    try (ResultSet r = ps.executeQuery()) {
+                        if (r.next()) throw new IllegalArgumentException("Jenis alat tidak dapat diubah setelah digunakan dalam transaksi.");
+                    }
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement("UPDATE alat SET nama=?,jenis=?,stok=? WHERE kode=?")) {
+                ps.setString(1,a.getNama()); ps.setString(2,jenis(a)); ps.setInt(3,a.getStok());
+                ps.setString(4,a.getKode()); ps.executeUpdate();
+            }
+            return null;
+        });
     }
 
     @Override

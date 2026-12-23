@@ -28,9 +28,14 @@ public final class Koneksi {
             throw new SQLException("Isi db.url dan db.user pada db.properties.");
         }
         try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Driver MySQL JDBC tidak ditemukan. Jalankan JALANKAN_SIPLAB.bat untuk memasang driver.", e);
+        }
+        try {
             return DriverManager.getConnection(url, user, p.getProperty("db.password", ""));
         } catch (SQLException e) {
-            throw new SQLException("Koneksi MySQL gagal. Periksa server, nama database, user, password, dan driver JDBC.", e.getSQLState(), e.getErrorCode(), e);
+            throw new SQLException("Koneksi MySQL gagal: " + e.getMessage() + "", e.getSQLState(), e.getErrorCode(), e);
         }
     }
 }

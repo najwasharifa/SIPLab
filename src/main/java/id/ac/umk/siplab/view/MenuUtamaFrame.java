@@ -24,11 +24,13 @@ public class MenuUtamaFrame extends JFrame {
         JButton alat = new JButton("Master Alat");
         alat.addActionListener(e -> new AlatFrame(this).setVisible(true));
         grid.add(alat);
-        grid.add(nanti("Transaksi", "Day 4"));
+        JButton transaksi = new JButton("Transaksi");
+        transaksi.addActionListener(e -> new TransaksiFrame(this, petugas).setVisible(true));
+        grid.add(transaksi);
         grid.add(nanti("Laporan", "Day 5"));
         isi.add(grid, BorderLayout.CENTER);
         JPanel bawah = new JPanel(new BorderLayout());
-        bawah.add(new JLabel("Day 3: CRUD Anggota dan Alat"), BorderLayout.WEST);
+        bawah.add(new JLabel("Day 4: Peminjaman dan Pengembalian"), BorderLayout.WEST);
         JButton logout = new JButton("Keluar akun");
         logout.addActionListener(e -> { dispose(); new LoginFrame().setVisible(true); });
         bawah.add(logout, BorderLayout.EAST);
