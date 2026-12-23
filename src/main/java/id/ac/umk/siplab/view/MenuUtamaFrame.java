@@ -27,20 +27,17 @@ public class MenuUtamaFrame extends JFrame {
         JButton transaksi = new JButton("Transaksi");
         transaksi.addActionListener(e -> new TransaksiFrame(this, petugas).setVisible(true));
         grid.add(transaksi);
-        grid.add(nanti("Laporan", "Day 5"));
+        JButton laporan = new JButton("Laporan");
+        laporan.addActionListener(e -> new LaporanFrame(this).setVisible(true));
+        grid.add(laporan);
         isi.add(grid, BorderLayout.CENTER);
         JPanel bawah = new JPanel(new BorderLayout());
-        bawah.add(new JLabel("Day 4: Peminjaman dan Pengembalian"), BorderLayout.WEST);
+        bawah.add(new JLabel("Day 5: Transaksi dan Laporan"), BorderLayout.WEST);
         JButton logout = new JButton("Keluar akun");
         logout.addActionListener(e -> { dispose(); new LoginFrame().setVisible(true); });
         bawah.add(logout, BorderLayout.EAST);
         isi.add(bawah, BorderLayout.SOUTH);
         add(isi);
         setSize(650, 360); setLocationRelativeTo(null);
-    }
-    private JButton nanti(String nama, String hari) {
-        JButton b = new JButton(nama + " (" + hari + ")");
-        b.setEnabled(false);
-        return b;
     }
 }

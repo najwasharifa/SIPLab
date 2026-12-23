@@ -5,7 +5,7 @@ import id.ac.umk.siplab.model.*;
 import id.ac.umk.siplab.service.PeminjamanService;
 import java.awt.*;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
+import id.ac.umk.siplab.util.TanggalInput;
 import java.util.*;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -123,8 +123,7 @@ public class TransaksiFrame extends JDialog {
         catch(IllegalArgumentException e){Tampilan.pesanError(this,e);}
     }
     private LocalDate bacaTanggal(JTextField input) {
-        try {return LocalDate.parse(input.getText().trim());}
-        catch(DateTimeParseException e){throw new IllegalArgumentException("Format tanggal harus YYYY-MM-DD.");}
+        return TanggalInput.baca(input.getText());
     }
     private record Data(List<Anggota> anggota,List<Alat> alat,List<PeminjamanDao.Ringkas> daftar) {}
     private void muatSemua(boolean bukaDaftar) {
@@ -192,7 +191,7 @@ public class TransaksiFrame extends JDialog {
             @Override protected void done() {
                 sibuk=false;atur();
                 try {onDone.accept(get());}
-                catch(Exception e){status.setText("Operasi gagal.");Throwable sebab=e.getCause();Tampilan.pesanError(TransaksiFrame.this,sebab instanceof Exception ex?ex:e);}
+                catch(Exception e){status.setText("Operasi gagal.");Tampilan.pesanError(TransaksiFrame.this,Tampilan.penyebab(e));}
             }
         }.execute();
     }

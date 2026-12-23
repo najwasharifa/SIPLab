@@ -14,6 +14,7 @@ if not exist "%JAR%" (
 where javac >nul 2>&1 || goto gagal
 if not exist out mkdir out
 powershell -NoProfile -Command "Get-ChildItem 'src/main/java' -Recurse -Filter '*.java' | ForEach-Object { (Resolve-Path -Relative -LiteralPath $_.FullName).Replace('\','/') } | Set-Content -Encoding ASCII -LiteralPath (Join-Path $env:TEMP 'siplab-sources.txt')"
+if errorlevel 1 goto gagal
 javac --release 17 -encoding UTF-8 -cp "%JAR%" -d out @"%TEMP%\siplab-sources.txt"
 if errorlevel 1 goto gagal
 java -cp "out;%JAR%" id.ac.umk.siplab.App

@@ -25,8 +25,16 @@ final class Tampilan {
         return p;
     }
 
+    static Exception penyebab(Exception ex) {
+        if (ex instanceof java.util.concurrent.ExecutionException && ex.getCause() instanceof Exception e)
+            return e;
+        if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
+        return ex;
+    }
+
     static void pesanError(Component parent, Exception ex) {
         String pesan = ex.getMessage();
+        if (ex instanceof java.io.IOException) pesan = "Gagal menyimpan atau membaca file. " + (pesan == null ? "Periksa lokasi file." : pesan);
         if (ex instanceof SQLException se) {
             if (se.getErrorCode() == 1062) pesan = "ID/kode atau data unik sudah digunakan.";
             else if (se.getErrorCode() == 1451) pesan = "Data masih digunakan oleh transaksi, sehingga tidak dapat dihapus.";
@@ -34,6 +42,7 @@ final class Tampilan {
                 pesan = se.getMessage();
             else if (pesan == null || pesan.isBlank()) pesan = "Operasi database gagal.";
         }
+        if (pesan == null || pesan.isBlank()) pesan = "Operasi gagal. Silakan coba lagi.";
         JOptionPane.showMessageDialog(parent, pesan, "Periksa data", JOptionPane.ERROR_MESSAGE);
     }
 }

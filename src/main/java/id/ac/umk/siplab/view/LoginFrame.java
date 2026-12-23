@@ -61,8 +61,7 @@ public class LoginFrame extends JFrame {
                         dispose(); new MenuUtamaFrame(p).setVisible(true);
                     }
                 } catch (Exception ex) {
-                    Throwable cause = ex.getCause();
-                    Tampilan.pesanError(LoginFrame.this, cause instanceof Exception e ? e : ex);
+                    Tampilan.pesanError(LoginFrame.this, Tampilan.penyebab(ex));
                 }
             }
         }.execute();

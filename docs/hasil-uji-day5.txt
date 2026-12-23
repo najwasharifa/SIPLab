@@ -1,0 +1,92 @@
+Pengujian query L1/L2 di SQLite dengan fixture (BUKAN MySQL aktual)
+[LULUS] L1 dua detail dan denda Rp14.000; parameter tidak mengubah SQL.
+[LULUS] L2 DISTINCT, 3 transaksi unik, 9 unit, denda Rp14.000.
+[LULUS] Batas tanggal inklusif; rentang kosong tidak mengembalikan baris.
+
+Kompilasi Java 21 dengan target Java 17 berhasil.
+
+=== Day 2 ===
+[LULUS] Hash akun demo tersedia di script SQL
+[LULUS] Password demo cocok dengan hash SQL
+[LULUS] Password salah ditolak oleh pemeriksa hash
+[LULUS] Hash rusak ditolak
+[LULUS] Factory service membuat Mahasiswa
+[LULUS] Factory service membuat Dosen
+[LULUS] Nama kosong ditolak
+[LULUS] HP tidak valid ditolak
+[LULUS] ID terlalu panjang ditolak
+[LULUS] NIDN kosong ditolak
+[LULUS] Username kosong ditolak sebelum akses DB
+[LULUS] Konfigurasi tidak ada menghasilkan pesan jelas
+Total lulus: 12
+Bukan uji CRUD database/GUI; pengujian tersebut membutuhkan MySQL dan layar.
+
+=== Day 3 ===
+[LULUS] Elektronik dibuat dan input dirapikan
+[LULUS] Non-elektronik dan stok nol valid
+[LULUS] Denda polimorfis tetap benar
+[LULUS] Kode kosong ditolak
+[LULUS] Nama kosong ditolak
+[LULUS] Stok kosong ditolak
+[LULUS] Stok negatif ditolak
+[LULUS] Stok huruf ditolak
+[LULUS] Stok pecahan ditolak
+[LULUS] Stok melebihi rentang int ditolak
+[LULUS] Kode terlalu panjang ditolak
+[LULUS] Nama terlalu panjang ditolak
+[LULUS] Jenis tidak valid ditolak
+[LULUS] Setter Alat melindungi stok
+[LULUS] Setter Alat melindungi nama
+[LULUS] Dua DAO mengimplementasikan kontrak Dao
+Total lulus: 16
+Tes ini tidak membuka MySQL atau GUI; CRUD nyata wajib diuji di laptop.
+
+=== Day 4 ===
+[LULUS] Item sejenis digabung
+[LULUS] Detail kosong ditolak
+[LULUS] Jumlah nol ditolak
+[LULUS] Jumlah negatif ditolak
+[LULUS] Mahasiswa boleh 2 unit
+[LULUS] Batas mahasiswa menghitung pinjaman aktif
+[LULUS] Dosen boleh 5 unit
+[LULUS] Dosen melebihi 5 ditolak
+[LULUS] Jumlah sama dengan stok diterima
+[LULUS] Jumlah melebihi stok ditolak
+[LULUS] Jatuh tempo mahasiswa 3 hari
+[LULUS] Denda dua hari: Rp14.000 untuk 2 jenis
+[LULUS] Denda per detail tercatat
+[LULUS] Kembali tepat waktu bebas denda
+[LULUS] Tanggal kembali sebelum pinjam ditolak
+[LULUS] Tanggal masa depan ditolak
+[LULUS] Alur sukses: commit dan close
+[LULUS] SQL gagal: rollback dan close
+[LULUS] Validasi gagal: rollback dan close
+Total lulus: 19
+Tes transaksi memakai Connection tiruan; belum menguji MySQL/GUI maupun perubahan stok aktual.
+
+=== Day 5 ===
+[LULUS] Nomor transaksi dipangkas
+[LULUS] Nomor kosong ditolak
+[LULUS] Nomor terlalu panjang ditolak
+[LULUS] Tanggal valid diterima
+[LULUS] Tanggal mustahil ditolak
+[LULUS] Format tanggal salah ditolak
+[LULUS] Rentang tanggal terbalik ditolak
+[LULUS] Rentang satu hari diterima
+[LULUS] L1 berisi dua detail
+[LULUS] L1 total denda Rp14.000
+[LULUS] L1 jatuh tempo mahasiswa
+[LULUS] L1 dosen dan transaksi aktif
+[LULUS] L2 agregasi fixture tepat
+[LULUS] L2 periode kosong
+[LULUS] L1 parameter nomor
+[LULUS] L2 DISTINCT, GROUP BY dan parameter tanggal
+[LULUS] PDF valid secara struktur dasar: fixture-L1.pdf
+[LULUS] PDF valid secara struktur dasar: fixture-L2.pdf
+[LULUS] PDF valid secara struktur dasar: fixture-kosong.pdf
+[LULUS] PDF banyak data dipaginasi
+Total lulus: 20
+Fixture buatan, bukan query database laptop; PDF ini bukan hasil pengujian GUI aktual.
+
+PDF fixture dibuka oleh PyMuPDF; pemeriksaan struktur dan paging berhasil.
+Total smoke test Java: 67 lulus. Uji MySQL/XAMPP, GUI Windows, dan hasil PDF aktual harus dilakukan di laptop.
