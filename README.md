@@ -1,104 +1,110 @@
 # SIPLab — Sistem Informasi Peminjaman Alat Laboratorium
-UAS Praktik PBO (SOB213), varian NIM 0–1. Day 1: rancangan dan fundamental OOP.
+UAS Praktik PBO SOB213 | Varian 0 | Day 2 (lanjutan Day 1)
 
-## 1. Persiapan Windows (sekali saja)
-1. Instal Eclipse Temurin **JDK 21 LTS**, pilih Windows x64 dan paket JDK (bukan JRE), MSI: https://adoptium.net/temurin/releases/?version=21 . Aktifkan pengaturan PATH dan JAVA_HOME bila ditawarkan oleh installer.
-2. Instal VS Code: https://code.visualstudio.com/download . Buka Extensions (Ctrl+Shift+X), cari dan instal **Extension Pack for Java** dari Microsoft.
-3. Instal Git for Windows: https://git-scm.com/download/win . Pilihan default instalasi umumnya cukup.
-4. Instal Apache Maven: https://maven.apache.org/download.cgi . Unduh binary zip, ekstrak (contoh C:\\Tools\\apache-maven), tambah folder bin Maven ke Path melalui Environment Variables Windows. Pastikan JAVA_HOME mengarah ke folder JDK, bukan subfolder bin. Panduan: https://maven.apache.org/install.html .
-5. Siapkan MySQL Server 8 dan Workbench: https://dev.mysql.com/downloads/installer/ . Pilih MySQL Server serta Workbench. Simpan password root sendiri; jangan kirimkan ke chat/GitHub. Day 1 belum menggunakan database; database mulai Day 2.
-6. Tutup dan buka ulang VS Code serta terminal. Di Terminal PowerShell jalankan:
+## Target Day 2
+- SQL 5 tabel (petugas, anggota, alat, peminjaman, detail_peminjaman).
+- JDBC melalui Koneksi, konfigurasi lokal db.properties, MySQL Connector/J.
+- Package model, dao, service, view, util. Interface Dao<T> dipakai AnggotaDao.
+- Login petugas, menu utama, master Anggota: simpan, tampil, ubah, hapus, pencarian.
+- Main.java dan sembilan model Day 1 tetap utuh. App.java adalah entry point GUI Day 2.
+- Menu Alat, Transaksi, Laporan masih nonaktif; fitur masuk Day 3–5.
 
+## 1. Gabungkan ZIP dengan folder Git yang sudah digunakan
+1. Ekstrak ZIP di folder sementara. Di dalamnya ada folder SIPLab.
+2. Buka folder SIPLab hasil ekstrak, salin seluruh isi (termasuk .gitignore) ke folder proyek Day 1 yang sudah memiliki .git. Pilih Replace jika diminta. Jangan salin folder SIPLab sebagai subfolder baru.
+3. Jangan hapus folder .git, jangan menjalankan git init, dan jangan membuat repository baru. Backup lokal tetap aman.
+4. Buka folder proyek lama di VS Code; pastikan terminal PowerShell berada di folder yang mengandung pom.xml.
+5. Jalankan git status untuk memeriksa perubahan. Belum commit sebelum menguji.
+
+## 2. Persiapan JDK, Maven, MySQL
+Dari terminal VS Code:
 ```powershell
 java -version
 javac -version
 mvn -version
-git --version
+git status
 ```
-Jika perintah tidak dikenali, periksa instalasi dan PATH lalu buka ulang terminal.
+Maven menargetkan Java 17; JDK 17 atau lebih baru diperlukan. Gunakan JDK yang dikenali Maven. Jika mvn belum dikenali, instal Maven/atur PATH sesuai docs/README_DAY1.md. MySQL 8 diperlukan; MySQL Workbench hanya alat untuk terhubung ke server.
 
-## 2. Letakkan file Day 1
-Buat satu folder proyek bernama SIPLab. Salin file sesuai struktur ini (folder docs berisi bukti dan rancangan). Simpan template Word terpisah; tidak perlu memasukkannya ke repository.
-
+## 3. Siapkan database
+1. Buka MySQL Workbench dan sambungkan ke server lokal (biasanya localhost port 3306).
+2. Buka file sql/01_setup_siplab.sql, lalu jalankan seluruh script.
+3. Pastikan muncul lima tabel pada schema siplab. Jalankan:
+```sql
+USE siplab;
+SHOW TABLES;
+SELECT VERSION();
+SELECT id, nama, jenis FROM anggota;
 ```
-SIPLab/
-├── pom.xml
-├── README.md
-├── .gitignore
-├── docs/
-│   ├── Class_Diagram.png
-│   ├── ERD.png
-│   ├── Sketsa_Form.png
-│   └── hasil-uji-day1.txt
-└── src/main/java/id/ac/umk/siplab/
-    ├── Main.java
-    └── model/
-        ├── Anggota.java
-        ├── Mahasiswa.java
-        ├── Dosen.java
-        ├── Alat.java
-        ├── AlatElektronik.java
-        ├── AlatNonElektronik.java
-        ├── Petugas.java
-        ├── Peminjaman.java
-        └── DetailPeminjaman.java
+Script tidak menjalankan DROP atau mengganti data lama. Jika schema lama dari ZIP proyek lengkap telah diimpor dengan kolom berbeda, jangan hapus data; buat backup dan verifikasi skema terlebih dahulu. Data contoh fiktif: 1 petugas, 5 anggota, 5 alat. Tidak ada transaksi contoh sampai Day 4. Bila akun demo sudah ada tetapi hash-nya berbeda, gunakan database khusus latihan yang baru atau minta bantuan sebelum mengubah akun.
+
+## 4. Konfigurasi lokal (jangan unggah password)
+Di terminal PowerShell:
+```powershell
+Copy-Item db.properties.example db.properties
 ```
+Jalankan hanya jika db.properties belum ada. Buka file db.properties dan ubah db.user/db.password sesuai akun MySQL lokal. Contoh:
+```properties
+db.url=jdbc:mysql://localhost:3306/siplab?serverTimezone=Asia/Jakarta&connectTimeout=5000&socketTimeout=10000
+db.user=root
+db.password=PASSWORD_MYSQL_KAMU
+```
+Password yang mengandung backslash harus ditulis sebagai dua backslash pada Java Properties. File db.properties diabaikan Git, jangan commit atau bagikan. File example aman untuk dibagikan. Akun root digunakan sebagai contoh setup lokal saja; akun database khusus dengan akses hanya ke schema siplab lebih baik.
 
-File .gitignore harus bernama tepat demikian (bukan .gitignore.txt). Buat lewat Explorer VS Code bila nama tidak dipertahankan oleh browser.
-Day 2–5 akan menambah atau memperbarui file di proyek **yang sama**, bukan membuat proyek Java dan repositori baru.
-
-## 3. Jalankan di VS Code
-File > Open Folder > SIPLab. Tunggu proyek Maven dikenali. Buka Main.java dan klik Run di atas main method, atau pada Terminal dari folder SIPLab:
-
+## 5. Jalankan GUI
+Dari root proyek:
 ```powershell
 mvn clean package
+mvn exec:java
+```
+Maven pertama kali mengunduh dependency, perlu internet. Window Login SIPLab akan muncul. Akun aplikasi DEMO (bukan password MySQL): username **demo**, password **demo123**. Data ini hanya contoh lokal dengan hash PBKDF2, bukan akun untuk produksi. Login salah akan ditolak.
+
+Pilih Master Anggota. Isi ID, Nama, No. HP, Jenis, NIM/NIDN, dan Prodi/Unit. Simpan menambah ID baru; pilih baris untuk Ubah/Hapus; ID tidak dapat diubah; Reset membersihkan form. Tombol Cari mencari ID/nama. Data SQL hanya diakses melalui DAO dengan PreparedStatement.
+
+Demo konsol Day 1 masih dapat dijalankan:
+```powershell
 java -cp target/classes id.ac.umk.siplab.Main
 ```
+## 6. Checklist uji di laptop (isi hasil nyata)
+- Login demo123; menu terbuka.
+- Login password salah; ditolak.
+- Lihat 5 data awal anggota.
+- Simpan AG006 (mahasiswa, nama Uji Day2, HP 081234567895, NIM M006, prodi SI).
+- Cari AG006; pilih, ubah nama, cek hasil.
+- Coba simpan ID duplikat AG001 dari form kosong; ditolak.
+- Coba nama kosong dan HP tidak valid; ditolak.
+- Hapus AG006 setelah konfirmasi; cari kembali memastikan hilang.
+- Tutup aplikasi; buka ulang memastikan perubahan persisten.
+Simpan screenshot dari laptop (jangan tampilkan password), termasuk hasil mvn clean package, login, menu utama, CRUD dan validasi. Lihat docs/RENCANA_UJI_DAY2.md untuk tabel pengujian. Hasil uji workspace tercatat terpisah di docs/hasil-uji-day2.txt. Workspace belum menguji server MySQL, GUI, dan Maven; jangan mengklaim bahwa uji tersebut telah dijalankan.
 
-Output yang diharapkan: aturan mahasiswa 2 unit / 3 hari; dosen 5 unit / 7 hari; estimasi denda dua hari Rp14000; delapan pemeriksaan lulus. Contoh tanggal adalah data demonstrasi, bukan catatan waktu kerja. Ambil screenshot terminal VS Code yang menampilkan hasil aktual di komputer sendiri. File hasil-uji-day1.txt berisi hasil uji di workspace AI, bukan bukti pengujian pribadi.
-
-Kode telah diuji dengan compiler Java 21 melalui modul jdk.compiler, target bytecode 17; Maven CLI dan VS Code belum diuji di workspace. Jalankan Maven sendiri untuk bukti T1.
-
-## 4. Repository GitHub privat
-1. Buat atau masuk akun https://github.com/ . Buka https://github.com/new .
-2. Nama repository: SIPLab-UAS-PBO; pilih **Private**. Jangan centang Add README, .gitignore, atau lisensi karena file lokal sudah ada. Klik Create repository.
-3. Salin URL HTTPS repository yang tampil (akhiran .git).
-4. Di terminal VS Code, pastikan folder aktif SIPLab. Ganti NAMA_KAMU, EMAIL_GITHUB, USERNAME_GITHUB dengan data sendiri. Email dapat menggunakan alamat noreply GitHub jika telah dikonfigurasi.
-
+## 7. Commit Day 2 setelah uji
+Gunakan folder dan branch lokal main yang sama. Periksa supaya db.properties tidak ikut staging:
 ```powershell
-git init
-git config user.name "NAMA_KAMU"
-git config user.email "EMAIL_GITHUB"
-git add .
 git status
-git commit -m "hari-1"
-git branch -M main
-git remote add origin https://github.com/USERNAME_GITHUB/SIPLab-UAS-PBO.git
-git push -u origin main
+git check-ignore db.properties
+git add .
+git diff --cached --stat
+git commit -m "hari-2"
+git push origin main:day-1
 git log -1 --oneline
 ```
+Perintah push sesuai branch GitHub day-1 yang sudah menjadi default pada percakapan sebelumnya. Jangan force push atau merge dengan backup-github. Bila status/branch berbeda, minta bantuan sebelum push. Catat hash asli dan waktu pengerjaan aktual.
 
-Git dapat meminta autentikasi melalui browser; login sendiri. Jangan menempel password atau token GitHub ke chat. Jika GitHub sudah terhubung ke VS Code, opsi Publish Branch ke repository privat juga tersedia. Panduan resmi: https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github .
+## 8. Struktur dan penjelasan lisan
+- model: sembilan class Day 1; OOP fundamental.
+- util: Koneksi membaca file konfigurasi; PasswordHash memeriksa hash.
+- dao: Dao<T>, AnggotaDao (CRUD), PetugasDao (login); semua input SQL lewat parameter PreparedStatement.
+- service: LoginService dan AnggotaService memvalidasi input serta memanggil DAO.
+- view: LoginFrame, MenuUtamaFrame, AnggotaFrame; tidak ada SQL di form.
+- App: entry point GUI. Main: entry point demo Day 1.
+- sql: skema lima tabel dan seed data fiktif.
+- docs: rancangan Day 1, catatan uji dan panduan Day 2.
 
-5. Buka kembali repository di GitHub, cek file dan commit berjudul hari-1. Catat hash yang benar-benar muncul di terminal/template. Jika dosen harus mengakses repository privat, undang akun dosen sesuai petunjuk pengumpulan (Settings > Collaborators). Jangan mengubah waktu commit. Bila beberapa tahap diselesaikan satu tanggal, log harus merefleksikan tanggal aktual.
-6. Tahap berikut: setelah file Day 2 ditambahkan/diperbarui, ulangi git add .; git commit -m "hari-2"; git push. Lanjut hingga hari-5.
+Catat bantuan AI di Bagian 8 laporan. Pahami alur form → service → DAO → JDBC sebelum ujian. Interface Dao<T> baru dipakai AnggotaDao; implementasi kedua untuk Alat direncanakan Day 3. Belum ada transaksi atomik maupun laporan PDF.
 
-## 5. Penjelasan untuk ujian lisan
-- Anggota dan Alat merupakan abstract class: mendefinisikan data serta kontrak aturan untuk subclass, tidak diinstansiasi secara langsung.
-- Mahasiswa dan Dosen mewarisi Anggota via extends dan memanggil constructor induk via super. Masing-masing meng-override batas dan lama pinjam.
-- AlatElektronik dan AlatNonElektronik memberikan implementasi tarif denda yang berbeda melalui @Override. Perhitungan di Peminjaman mengulang daftar detail sebagai referensi Alat tanpa if jenis atau instanceof.
-- Private + getter/setter menjaga encapsulation. Setter menolak nama kosong, stok negatif, serta jumlah nonpositif.
-- hitungDenda(int hari) adalah overload untuk satu unit, dan hitungDenda(int hari, int jumlah) untuk jumlah unit tertentu.
-- Peminjaman mempunyai Anggota (aggregation), Petugas (association), dan List<DetailPeminjaman> (composition; detail dibuat melalui tambahDetail).
-
-## 6. Checklist Day 1 untuk mahasiswa
-- [ ] Verifikasi Java, VS Code, Git, dan Maven terpasang. Siapkan MySQL untuk Day 2.
-- [ ] Buka proyek di VS Code dan jalankan Main tanpa error.
-- [ ] Verifikasi diagram UML, ERD dan sketsa; pahami aturan bisnis.
-- [ ] Buat repository privat, commit hari-1, dan push.
-- [ ] Isi nama, NIM lengkap, kelas, tanggal aktual, versi perangkat lunak, URL, dan hash asli pada template.
-- [ ] Tempel screenshot hasil run lokal dan cek bahwa Anda dapat menjelaskan kode.
-
-Catatan: batas pinjam, validasi lintas data, CRUD, koneksi MySQL, laporan dan transaksi atomik merupakan pekerjaan Day 2–5; belum diimplementasikan atau diuji pada Day 1. Draf rancangan ERD memakai 5 tabel, jenis anggota dan alat sebagai discriminator subclass, dan key gabungan nomor peminjaman + kode alat untuk detail. Di Day 4 satu jenis alat akan dicatat satu kali dengan jumlah unit; detail minimal satu untuk transaksi yang valid.
-
-Sumber bantuan: Soal Praktek PBO UAS Ganjil 2026/2027, template dosen, ChatGPT (draf class model, rancangan UML/ERD, panduan setup, dan demonstrasi kode). Pahami dan cantumkan bantuan AI pada Bagian 8 template sesuai ketentuan.
+### Mengulang smoke test (opsional di Windows)
+```powershell
+mvn test-compile
+java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day2SmokeTest
+```
+Smoke test memeriksa hash demo dan validasi tanpa database. Tes konfigurasi hilang hanya dijalankan bila db.properties belum dibuat.

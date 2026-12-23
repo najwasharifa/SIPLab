@@ -1,0 +1,39 @@
+package id.ac.umk.siplab.view;
+
+import java.awt.*;
+import java.sql.SQLException;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+final class Tampilan {
+    static final Color NAVY = new Color(25, 50, 77);
+    static final Color BLUE = new Color(30, 93, 147);
+    static final Color PUTIH = new Color(248, 250, 252);
+    private Tampilan() {}
+
+    static JPanel judul(String utama, String sub) {
+        JPanel p = new JPanel(new BorderLayout(0, 5));
+        p.setBackground(NAVY);
+        p.setBorder(new EmptyBorder(17, 22, 17, 22));
+        JLabel a = new JLabel(utama);
+        a.setForeground(Color.WHITE);
+        a.setFont(a.getFont().deriveFont(Font.BOLD, 22f));
+        p.add(a, BorderLayout.NORTH);
+        JLabel b = new JLabel(sub);
+        b.setForeground(new Color(214, 229, 245));
+        p.add(b, BorderLayout.SOUTH);
+        return p;
+    }
+
+    static void pesanError(Component parent, Exception ex) {
+        String pesan = ex.getMessage();
+        if (ex instanceof SQLException se) {
+            if (se.getErrorCode() == 1062) pesan = "ID atau data unik sudah digunakan.";
+            else if (se.getErrorCode() == 1451) pesan = "Data masih digunakan oleh transaksi, sehingga tidak dapat dihapus.";
+            else if (se.getSQLState() != null && se.getSQLState().startsWith("08"))
+                pesan = "Koneksi MySQL gagal. Pastikan server aktif dan konfigurasi benar.";
+            else if (pesan == null || pesan.isBlank()) pesan = "Operasi database gagal.";
+        }
+        JOptionPane.showMessageDialog(parent, pesan, "Periksa data", JOptionPane.ERROR_MESSAGE);
+    }
+}

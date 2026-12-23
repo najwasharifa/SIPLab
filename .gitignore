@@ -4,3 +4,7 @@ out/
 db.properties
 .env
 *.log
+
+# Configuration contains local database credentials.
+/db.properties
+*.log
