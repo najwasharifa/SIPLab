@@ -1,0 +1,6 @@
+Status pengujian paket Day 1
+- Source Java dikompilasi dengan javac --release 17 pada workspace penyusunan paket.
+- Program Main dijalankan dan hasilnya ditampilkan pada terminal.
+- Uji ini bukan screenshot dari komputer mahasiswa dan bukan bukti bahwa Maven/VS Code sudah berjalan pada perangkat mahasiswa.
+- Sebelum dikumpulkan, buka folder SIPLab di VS Code, jalankan `mvn clean package`, lalu jalankan Main sesuai README.
+- Simpan screenshot hasil aktual dari perangkat sendiri dan lengkapi template Word secara terpisah.

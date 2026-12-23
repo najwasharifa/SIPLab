@@ -1,0 +1,14 @@
+=== SIPLab | Demo Day 1 ===
+Dina (demo) | batas 2 unit | lama 3 hari
+Raka (demo) | batas 5 unit | lama 7 hari
+[LULUS] Aturan mahasiswa
+[LULUS] Aturan dosen
+[LULUS] Overloading denda satu unit
+[LULUS] Denda alat non-elektronik
+Jatuh tempo: 2026-12-23
+Estimasi denda 2 hari: Rp14000
+[LULUS] Total denda dinamis
+[LULUS] Kembali tepat waktu
+[LULUS] Stok tidak boleh negatif.
+[LULUS] Nama anggota wajib diisi.
+Day 1: demo fundamental OOP selesai.
