@@ -3,7 +3,7 @@ package id.ac.umk.siplab.dao;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Kontrak CRUD; DAO Alat akan memakai interface yang sama pada Day 3. */
+/** Kontrak CRUD; Dipakai oleh AnggotaDao dan AlatDao. */
 public interface Dao<T> {
     void simpan(T data) throws SQLException;
     void ubah(T data) throws SQLException;

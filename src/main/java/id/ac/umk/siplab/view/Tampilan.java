@@ -28,7 +28,7 @@ final class Tampilan {
     static void pesanError(Component parent, Exception ex) {
         String pesan = ex.getMessage();
         if (ex instanceof SQLException se) {
-            if (se.getErrorCode() == 1062) pesan = "ID atau data unik sudah digunakan.";
+            if (se.getErrorCode() == 1062) pesan = "ID/kode atau data unik sudah digunakan.";
             else if (se.getErrorCode() == 1451) pesan = "Data masih digunakan oleh transaksi, sehingga tidak dapat dihapus.";
             else if (se.getSQLState() != null && se.getSQLState().startsWith("08"))
                 pesan = "Koneksi MySQL gagal. Pastikan server aktif dan konfigurasi benar.";

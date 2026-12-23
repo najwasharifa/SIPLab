@@ -12,10 +12,18 @@ public class AnggotaDao implements Dao<Anggota> {
     @Override
     public void simpan(Anggota a) throws SQLException {
         String sql = "INSERT INTO anggota (" + KOLOM + ") VALUES (?,?,?,?,?,?,?,?)";
-        try (Connection c = Koneksi.buka(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, a.getId());
-            isiData(ps, 2, a);
-            ps.executeUpdate();
+        try (Connection c = Koneksi.buka()) {
+            try (PreparedStatement cek = c.prepareStatement("SELECT id FROM anggota WHERE id=?")) {
+                cek.setString(1, a.getId());
+                try (ResultSet rs = cek.executeQuery()) {
+                    if (rs.next()) throw new IllegalArgumentException("ID anggota sudah digunakan.");
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement(sql)) {
+                ps.setString(1, a.getId());
+                isiData(ps, 2, a);
+                ps.executeUpdate();
+            }
         }
     }
 

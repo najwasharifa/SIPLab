@@ -1,110 +1,76 @@
 # SIPLab — Sistem Informasi Peminjaman Alat Laboratorium
-UAS Praktik PBO SOB213 | Varian 0 | Day 2 (lanjutan Day 1)
+UAS Praktik PBO SOB213 | Varian 0 | Day 3 (lanjutan Day 1–2)
 
-## Target Day 2
-- SQL 5 tabel (petugas, anggota, alat, peminjaman, detail_peminjaman).
-- JDBC melalui Koneksi, konfigurasi lokal db.properties, MySQL Connector/J.
-- Package model, dao, service, view, util. Interface Dao<T> dipakai AnggotaDao.
-- Login petugas, menu utama, master Anggota: simpan, tampil, ubah, hapus, pencarian.
-- Main.java dan sembilan model Day 1 tetap utuh. App.java adalah entry point GUI Day 2.
-- Menu Alat, Transaksi, Laporan masih nonaktif; fitur masuk Day 3–5.
+## Target Day 3
+- Master Alat aktif: tambah, tampil, ubah, hapus, pencarian kode/nama.
+- AlatDao dan AnggotaDao mengimplementasikan interface Dao<T>.
+- Validasi kode, nama, jenis, stok bilangan bulat nonnegatif serta duplikat ID/kode pada kedua master.
+- Login, Master Anggota, model dan demo OOP sebelumnya dipertahankan.
+- Transaksi dan laporan belum aktif (Day 4–5).
 
-## 1. Gabungkan ZIP dengan folder Git yang sudah digunakan
-1. Ekstrak ZIP di folder sementara. Di dalamnya ada folder SIPLab.
-2. Buka folder SIPLab hasil ekstrak, salin seluruh isi (termasuk .gitignore) ke folder proyek Day 1 yang sudah memiliki .git. Pilih Replace jika diminta. Jangan salin folder SIPLab sebagai subfolder baru.
-3. Jangan hapus folder .git, jangan menjalankan git init, dan jangan membuat repository baru. Backup lokal tetap aman.
-4. Buka folder proyek lama di VS Code; pastikan terminal PowerShell berada di folder yang mengandung pom.xml.
-5. Jalankan git status untuk memeriksa perubahan. Belum commit sebelum menguji.
+## 1. Gabungkan ke proyek Git yang sama (untuk Najwa)
+1. Tutup aplikasi SIPLab yang berjalan. Ekstrak ZIP di folder sementara, di luar folder proyek VS Code.
+2. Buka folder SIPLab hasil ekstrak. Salin folder **src** dan file **README.md** ke folder proyek yang sudah digunakan, yaitu SIPLab - day 1. Pilih Replace jika diminta. Salin juga tiga file baru docs/RENCANA_UJI_DAY3.md, docs/hasil-uji-day3.txt, docs/README_DAY2.md ke folder docs proyek.
+3. Jangan menimpa db.properties, jangan menghapus .git, jangan melakukan git init, jangan menaruh folder ZIP sebagai subfolder proyek.
+4. Buka hanya folder SIPLab - day 1 melalui File > Open Folder di VS Code, agar class Main/App tidak ganda.
+5. Terminal harus berada di folder berisi pom.xml, db.properties dan src.
 
-## 2. Persiapan JDK, Maven, MySQL
-Dari terminal VS Code:
-```powershell
-java -version
-javac -version
-mvn -version
-git status
-```
-Maven menargetkan Java 17; JDK 17 atau lebih baru diperlukan. Gunakan JDK yang dikenali Maven. Jika mvn belum dikenali, instal Maven/atur PATH sesuai docs/README_DAY1.md. MySQL 8 diperlukan; MySQL Workbench hanya alat untuk terhubung ke server.
+ZIP ini juga merupakan source lengkap hingga Day 3 untuk ekstraksi baru. Tidak memuat .git, target, atau konfigurasi DB pribadi. File pom.xml serta SQL sama dengan Day 2, sehingga tidak perlu disalin ulang saat upgrade.
 
-## 3. Siapkan database
-1. Buka MySQL Workbench dan sambungkan ke server lokal (biasanya localhost port 3306).
-2. Buka file sql/01_setup_siplab.sql, lalu jalankan seluruh script.
-3. Pastikan muncul lima tabel pada schema siplab. Jalankan:
+## 2. Database
+Tidak perlu DROP database atau impor SQL ulang jika Day 2 sudah berjalan dan tabel alat sudah tersedia. Aktifkan MySQL melalui XAMPP seperti Day 2. Di phpMyAdmin pilih siplab dan jalankan:
 ```sql
-USE siplab;
-SHOW TABLES;
-SELECT VERSION();
-SELECT id, nama, jenis FROM anggota;
+SELECT kode, nama, jenis, stok FROM alat ORDER BY kode;
 ```
-Script tidak menjalankan DROP atau mengganti data lama. Jika schema lama dari ZIP proyek lengkap telah diimpor dengan kolom berbeda, jangan hapus data; buat backup dan verifikasi skema terlebih dahulu. Data contoh fiktif: 1 petugas, 5 anggota, 5 alat. Tidak ada transaksi contoh sampai Day 4. Bila akun demo sudah ada tetapi hash-nya berbeda, gunakan database khusus latihan yang baru atau minta bantuan sebelum mengubah akun.
+Untuk database Day 2 yang baru, contoh default ALT001–ALT005 tersedia. Jika data sudah berubah, jangan reset data. Untuk instalasi baru saja, jalankan sql/01_setup_siplab.sql. Script non-destruktif, tetapi tidak memigrasikan skema lama yang berbeda.
+Pertahankan db.properties yang sudah berfungsi; jika belum ada, salin db.properties.example dan isi konfigurasi MySQL lokal. Jangan unggah db.properties.
 
-## 4. Konfigurasi lokal (jangan unggah password)
-Di terminal PowerShell:
-```powershell
-Copy-Item db.properties.example db.properties
-```
-Jalankan hanya jika db.properties belum ada. Buka file db.properties dan ubah db.user/db.password sesuai akun MySQL lokal. Contoh:
-```properties
-db.url=jdbc:mysql://localhost:3306/siplab?serverTimezone=Asia/Jakarta&connectTimeout=5000&socketTimeout=10000
-db.user=root
-db.password=PASSWORD_MYSQL_KAMU
-```
-Password yang mengandung backslash harus ditulis sebagai dua backslash pada Java Properties. File db.properties diabaikan Git, jangan commit atau bagikan. File example aman untuk dibagikan. Akun root digunakan sebagai contoh setup lokal saja; akun database khusus dengan akses hanya ke schema siplab lebih baik.
-
-## 5. Jalankan GUI
-Dari root proyek:
+## 3. Jalankan
+Buka src/main/java/id/ac/umk/siplab/App.java di VS Code, klik Run Java. Tunggu Java Ready. Main.java tetap demo konsol Day 1, bukan aplikasi GUI. Login demo / demo123 (akun aplikasi demo lokal).
+Menu Master Anggota dan Master Alat aktif. Menu Transaksi dan Laporan masih nonaktif.
+Jika Maven CLI tersedia, alternatif:
 ```powershell
 mvn clean package
 mvn exec:java
 ```
-Maven pertama kali mengunduh dependency, perlu internet. Window Login SIPLab akan muncul. Akun aplikasi DEMO (bukan password MySQL): username **demo**, password **demo123**. Data ini hanya contoh lokal dengan hash PBKDF2, bukan akun untuk produksi. Login salah akan ditolak.
+JDK minimal 17. Jika mvn tidak dikenal, gunakan Run Java seperti Day 2. Pastikan folder proyek menjadi working directory agar db.properties terbaca.
 
-Pilih Master Anggota. Isi ID, Nama, No. HP, Jenis, NIM/NIDN, dan Prodi/Unit. Simpan menambah ID baru; pilih baris untuk Ubah/Hapus; ID tidak dapat diubah; Reset membersihkan form. Tombol Cari mencari ID/nama. Data SQL hanya diakses melalui DAO dengan PreparedStatement.
+## 4. Uji dan screenshot
+Buka Master Alat. Gunakan kode uji yang belum dipakai, misalnya ALT006. Nama: Kamera Uji; jenis ELEKTRONIK; stok 5. Simpan, cari kode dan nama, pilih baris, ubah stok menjadi 7, cek hasil.
+Setelah Reset, coba masukkan kode yang sama: harus ditolak. Coba stok -1, abc, kosong, dan nama kosong: harus ditolak. Uji hapus ALT006 (hanya data uji sendiri) setelah konfirmasi. Coba cari anggota dengan ID/nama, dan coba ID duplikat dari form kosong.
+Lihat docs/RENCANA_UJI_DAY3.md untuk langkah lengkap dan kolom hasil aktual. Jangan mencatat lulus tanpa menjalankan uji. Hasil pengujian otomatis workspace berada di docs/hasil-uji-day3.txt; bukan bukti MySQL atau GUI berjalan di laptop.
 
-Demo konsol Day 1 masih dapat dijalankan:
-```powershell
-java -cp target/classes id.ac.umk.siplab.Main
-```
-## 6. Checklist uji di laptop (isi hasil nyata)
-- Login demo123; menu terbuka.
-- Login password salah; ditolak.
-- Lihat 5 data awal anggota.
-- Simpan AG006 (mahasiswa, nama Uji Day2, HP 081234567895, NIM M006, prodi SI).
-- Cari AG006; pilih, ubah nama, cek hasil.
-- Coba simpan ID duplikat AG001 dari form kosong; ditolak.
-- Coba nama kosong dan HP tidak valid; ditolak.
-- Hapus AG006 setelah konfirmasi; cari kembali memastikan hilang.
-- Tutup aplikasi; buka ulang memastikan perubahan persisten.
-Simpan screenshot dari laptop (jangan tampilkan password), termasuk hasil mvn clean package, login, menu utama, CRUD dan validasi. Lihat docs/RENCANA_UJI_DAY2.md untuk tabel pengujian. Hasil uji workspace tercatat terpisah di docs/hasil-uji-day2.txt. Workspace belum menguji server MySQL, GUI, dan Maven; jangan mengklaim bahwa uji tersebut telah dijalankan.
-
-## 7. Commit Day 2 setelah uji
-Gunakan folder dan branch lokal main yang sama. Periksa supaya db.properties tidak ikut staging:
+## 5. Commit dan push Day 3 (setelah uji)
+Tetap gunakan branch lokal main yang berisi hari-2. Jangan push ke day-1 atau day-2.
 ```powershell
 git status
+git log -1 --oneline
 git check-ignore db.properties
+```
+Pastikan commit awal adalah hari-2 dan db.properties terabaikan. Jika berbeda, hentikan dan minta bantuan. Kemudian:
+```powershell
 git add .
 git diff --cached --stat
-git commit -m "hari-2"
-git push origin main:day-1
-git log -1 --oneline
+git diff --cached --name-only
 ```
-Perintah push sesuai branch GitHub day-1 yang sudah menjadi default pada percakapan sebelumnya. Jangan force push atau merge dengan backup-github. Bila status/branch berbeda, minta bantuan sebelum push. Catat hash asli dan waktu pengerjaan aktual.
+Pastikan db.properties tidak terdaftar. Commit dan push:
+```powershell
+git commit -m "hari-3"
+git push origin main:day-3
+git --no-pager log --oneline -8
+```
+Refresh GitHub, pilih branch day-3. Periksa commit hari-3 serta riwayat hari-1 dan hari-2. Tidak perlu merge atau force push. Catat hash aktual dan screenshot.
 
-## 8. Struktur dan penjelasan lisan
-- model: sembilan class Day 1; OOP fundamental.
-- util: Koneksi membaca file konfigurasi; PasswordHash memeriksa hash.
-- dao: Dao<T>, AnggotaDao (CRUD), PetugasDao (login); semua input SQL lewat parameter PreparedStatement.
-- service: LoginService dan AnggotaService memvalidasi input serta memanggil DAO.
-- view: LoginFrame, MenuUtamaFrame, AnggotaFrame; tidak ada SQL di form.
-- App: entry point GUI. Main: entry point demo Day 1.
-- sql: skema lima tabel dan seed data fiktif.
-- docs: rancangan Day 1, catatan uji dan panduan Day 2.
+## 6. Alur kode untuk verifikasi lisan
+AlatFrame menampilkan form dan tabel Swing; AlatService memvalidasi teks dan membuat subclass Alat; AlatDao menjalankan SQL parameterized via PreparedStatement dan Koneksi. Tipe jenis di DB dipetakan menjadi AlatElektronik atau AlatNonElektronik. Model tetap menjaga nama dan stok dalam setter; denda dihitung secara polimorfis.
+Sebelum insert, DAO memeriksa ID/kode dengan SELECT parameterized, dan primary key database tetap mencegah duplikat yang terjadi bersamaan. Tidak ada SQL di form.
+GUI menggunakan SwingWorker untuk menjalankan pekerjaan database di luar UI thread.
+Catat bantuan AI pada template dan pahami kode untuk ujian lisan.
 
-Catat bantuan AI di Bagian 8 laporan. Pahami alur form → service → DAO → JDBC sebelum ujian. Interface Dao<T> baru dipakai AnggotaDao; implementasi kedua untuk Alat direncanakan Day 3. Belum ada transaksi atomik maupun laporan PDF.
-
-### Mengulang smoke test (opsional di Windows)
+## 7. Tes otomatis opsional jika Maven tersedia
 ```powershell
 mvn test-compile
+java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day3SmokeTest
 java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day2SmokeTest
+java -cp target/classes id.ac.umk.siplab.Main
 ```
-Smoke test memeriksa hash demo dan validasi tanpa database. Tes konfigurasi hilang hanya dijalankan bila db.properties belum dibuat.

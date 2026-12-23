@@ -1,0 +1,57 @@
+=== Uji aktual workspace Day 3 (bukan laptop mahasiswa) ===
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Kompilasi semua source main dan test, target Java 17:
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+Kompilasi berhasil.
+[LULUS] Elektronik dibuat dan input dirapikan
+[LULUS] Non-elektronik dan stok nol valid
+[LULUS] Denda polimorfis tetap benar
+[LULUS] Kode kosong ditolak
+[LULUS] Nama kosong ditolak
+[LULUS] Stok kosong ditolak
+[LULUS] Stok negatif ditolak
+[LULUS] Stok huruf ditolak
+[LULUS] Stok pecahan ditolak
+[LULUS] Stok melebihi rentang int ditolak
+[LULUS] Kode terlalu panjang ditolak
+[LULUS] Nama terlalu panjang ditolak
+[LULUS] Jenis tidak valid ditolak
+[LULUS] Setter Alat melindungi stok
+[LULUS] Setter Alat melindungi nama
+[LULUS] Dua DAO mengimplementasikan kontrak Dao
+Total lulus: 16
+Tes ini tidak membuka MySQL atau GUI; CRUD nyata wajib diuji di laptop.
+=== Regresi Day 2 ===
+[LULUS] Hash akun demo tersedia di script SQL
+[LULUS] Password demo cocok dengan hash SQL
+[LULUS] Password salah ditolak oleh pemeriksa hash
+[LULUS] Hash rusak ditolak
+[LULUS] Factory service membuat Mahasiswa
+[LULUS] Factory service membuat Dosen
+[LULUS] Nama kosong ditolak
+[LULUS] HP tidak valid ditolak
+[LULUS] ID terlalu panjang ditolak
+[LULUS] NIDN kosong ditolak
+[LULUS] Username kosong ditolak sebelum akses DB
+[LULUS] Konfigurasi tidak ada menghasilkan pesan jelas
+Total lulus: 12
+Bukan uji CRUD database/GUI; pengujian tersebut membutuhkan MySQL dan layar.
+=== Regresi Day 1 ===
+=== SIPLab | Demo Day 1 ===
+Dina (demo) | batas 2 unit | lama 3 hari
+Raka (demo) | batas 5 unit | lama 7 hari
+[LULUS] Aturan mahasiswa
+[LULUS] Aturan dosen
+[LULUS] Overloading denda satu unit
+[LULUS] Denda alat non-elektronik
+Jatuh tempo: 2026-12-23
+Estimasi denda 2 hari: Rp14000
+[LULUS] Total denda dinamis
+[LULUS] Kembali tepat waktu
+[LULUS] Stok tidak boleh negatif.
+[LULUS] Nama anggota wajib diisi.
+Day 1: demo fundamental OOP selesai.
+Batasan: MySQL, CRUD database langsung, GUI Swing dan Maven CLI belum diuji di workspace. Uji di laptop dengan checklist.
