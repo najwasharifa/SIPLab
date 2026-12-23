@@ -1,76 +1,74 @@
 # SIPLab — Sistem Informasi Peminjaman Alat Laboratorium
-UAS Praktik PBO SOB213 | Varian 0 | Day 3 (lanjutan Day 1–2)
+UAS Praktik PBO SOB213 | Varian 0 | Day 4, lanjutan Day 1–3.
 
-## Target Day 3
-- Master Alat aktif: tambah, tampil, ubah, hapus, pencarian kode/nama.
-- AlatDao dan AnggotaDao mengimplementasikan interface Dao<T>.
-- Validasi kode, nama, jenis, stok bilangan bulat nonnegatif serta duplikat ID/kode pada kedua master.
-- Login, Master Anggota, model dan demo OOP sebelumnya dipertahankan.
-- Transaksi dan laporan belum aktif (Day 4–5).
 
-## 1. Gabungkan ke proyek Git yang sama (untuk Najwa)
-1. Tutup aplikasi SIPLab yang berjalan. Ekstrak ZIP di folder sementara, di luar folder proyek VS Code.
-2. Buka folder SIPLab hasil ekstrak. Salin folder **src** dan file **README.md** ke folder proyek yang sudah digunakan, yaitu SIPLab - day 1. Pilih Replace jika diminta. Salin juga tiga file baru docs/RENCANA_UJI_DAY3.md, docs/hasil-uji-day3.txt, docs/README_DAY2.md ke folder docs proyek.
-3. Jangan menimpa db.properties, jangan menghapus .git, jangan melakukan git init, jangan menaruh folder ZIP sebagai subfolder proyek.
-4. Buka hanya folder SIPLab - day 1 melalui File > Open Folder di VS Code, agar class Main/App tidak ganda.
-5. Terminal harus berada di folder berisi pom.xml, db.properties dan src.
+## Cara update proyek Najwa
+1. Tutup aplikasi GUI. Ekstrak ZIP di luar folder proyek.
+2. Di folder SIPLab hasil ekstrak, salin folder src dan README.md ke folder proyek lama SIPLab - day 1. Pilih Replace. Salin docs/README_DAY3.md, docs/RENCANA_UJI_DAY4.md dan docs/hasil-uji-day4.txt ke docs proyek.
+3. Jangan menimpa db.properties, jangan hapus .git, jangan git init. Jangan membuat subfolder proyek ganda.
+4. Jalankan MySQL XAMPP. Database day 2/3 sudah memiliki lima tabel yang diperlukan. Tidak perlu DROP atau impor ulang. SQL dan pom.xml tidak berubah.
+5. Buka hanya folder proyek lama di VS Code. Tunggu Java Ready, lalu buka App.java dan klik Run Java. Login demo / demo123. Menu Transaksi sekarang aktif.
+6. Jika instalasi benar-benar baru, gunakan sql/01_setup_siplab.sql dan buat db.properties berdasarkan db.properties.example. Jika sudah berjalan sebelumnya, jangan mengganti konfigurasi.
 
-ZIP ini juga merupakan source lengkap hingga Day 3 untuk ekstraksi baru. Tidak memuat .git, target, atau konfigurasi DB pribadi. File pom.xml serta SQL sama dengan Day 2, sehingga tidak perlu disalin ulang saat upgrade.
+## Fitur Day 4
+- Peminjaman master–detail: nomor transaksi, tanggal pinjam, anggota, satu atau beberapa alat, jumlah. Item kode sama digabung. Petugas berasal dari login.
+- Daftar transaksi, pencarian nomor/nama, filter status, detail per alat dan jatuh tempo.
+- Batas pinjaman total aktif: mahasiswa 2 unit/3 hari; dosen 5 unit/7 hari. Stok diperiksa dari database.
+- Pengembalian seluruh detail satu transaksi, tanggal kembali, status KEMBALI, stok dipulihkan, denda per alat. Pengembalian sebagian belum diterapkan.
+- Denda: elektronik Rp5.000 per unit per hari terlambat, non-elektronik Rp2.000. Perhitungan melalui polymorphism Alat.hitungDenda().
+- Hari lampau diizinkan untuk pencatatan dan uji denda; tanggal masa depan ditolak. Tanggal kembali tidak boleh sebelum tanggal pinjam.
+- Jenis anggota/alat yang sudah memiliki riwayat transaksi tidak boleh diubah untuk menjaga perhitungan jatuh tempo/denda dengan skema lima tabel tanpa snapshot jenis. Nama masih dapat diperbarui; laporan akan membaca nama terkini, bukan snapshot nama lama.
+- PeminjamanDao menjalankan SQL PreparedStatement; service mengatur aturan dan alur; TransaksiJdbc menjalankan transaksi atomik dengan READ_COMMITTED, setAutoCommit(false), commit dan rollback, serta menutup connection. Row lock FOR UPDATE membatasi perubahan bersamaan.
+- Login dan master Day 3 tetap tersedia. Menu Laporan baru di Day 5.
 
-## 2. Database
-Tidak perlu DROP database atau impor SQL ulang jika Day 2 sudah berjalan dan tabel alat sudah tersedia. Aktifkan MySQL melalui XAMPP seperti Day 2. Di phpMyAdmin pilih siplab dan jalankan:
-```sql
-SELECT kode, nama, jenis, stok FROM alat ORDER BY kode;
-```
-Untuk database Day 2 yang baru, contoh default ALT001–ALT005 tersedia. Jika data sudah berubah, jangan reset data. Untuk instalasi baru saja, jalankan sql/01_setup_siplab.sql. Script non-destruktif, tetapi tidak memigrasikan skema lama yang berbeda.
-Pertahankan db.properties yang sudah berfungsi; jika belum ada, salin db.properties.example dan isi konfigurasi MySQL lokal. Jangan unggah db.properties.
-
-## 3. Jalankan
-Buka src/main/java/id/ac/umk/siplab/App.java di VS Code, klik Run Java. Tunggu Java Ready. Main.java tetap demo konsol Day 1, bukan aplikasi GUI. Login demo / demo123 (akun aplikasi demo lokal).
-Menu Master Anggota dan Master Alat aktif. Menu Transaksi dan Laporan masih nonaktif.
-Jika Maven CLI tersedia, alternatif:
-```powershell
-mvn clean package
-mvn exec:java
-```
-JDK minimal 17. Jika mvn tidak dikenal, gunakan Run Java seperti Day 2. Pastikan folder proyek menjadi working directory agar db.properties terbaca.
-
-## 4. Uji dan screenshot
-Buka Master Alat. Gunakan kode uji yang belum dipakai, misalnya ALT006. Nama: Kamera Uji; jenis ELEKTRONIK; stok 5. Simpan, cari kode dan nama, pilih baris, ubah stok menjadi 7, cek hasil.
-Setelah Reset, coba masukkan kode yang sama: harus ditolak. Coba stok -1, abc, kosong, dan nama kosong: harus ditolak. Uji hapus ALT006 (hanya data uji sendiri) setelah konfirmasi. Coba cari anggota dengan ID/nama, dan coba ID duplikat dari form kosong.
-Lihat docs/RENCANA_UJI_DAY3.md untuk langkah lengkap dan kolom hasil aktual. Jangan mencatat lulus tanpa menjalankan uji. Hasil pengujian otomatis workspace berada di docs/hasil-uji-day3.txt; bukan bukti MySQL atau GUI berjalan di laptop.
-
-## 5. Commit dan push Day 3 (setelah uji)
-Tetap gunakan branch lokal main yang berisi hari-2. Jangan push ke day-1 atau day-2.
+## Uji aktual sebelum commit
+Ikuti docs/RENCANA_UJI_DAY4.md. Siapkan minimal tiga transaksi contoh dari GUI (jangan impor data transaksi semu). Ambil screenshot sebelum dan sesudah stok, header, detail, notifikasi, status dan denda. Isi hasil yang benar-benar muncul; jangan menandai lulus sebelum uji.
+Untuk membuktikan rollback, gunakan dosen tanpa pinjaman aktif: alat pertama stok cukup, alat kedua stok kurang namun total permintaan tidak melebihi 5 unit. DAO menyimpan header dan memproses alat pertama sebelum menolak alat berikutnya. Setelah penolakan, pastikan header/detail tidak ada dan stok alat pertama tidak berubah.
+ 
+## Commit setelah semua uji
+Di terminal folder proyek lama:
 ```powershell
 git status
 git log -1 --oneline
 git check-ignore db.properties
 ```
-Pastikan commit awal adalah hari-2 dan db.properties terabaikan. Jika berbeda, hentikan dan minta bantuan. Kemudian:
+Pastikan commit sebelumnya hari-3 (b8e0cd2) dan konfigurasi pribadi diabaikan. Lanjut:
 ```powershell
 git add .
-git diff --cached --stat
-git diff --cached --name-only
+git --no-pager diff --cached --name-only
 ```
-Pastikan db.properties tidak terdaftar. Commit dan push:
+Jika db.properties terlihat, jangan commit. Periksa sebelum:
 ```powershell
-git commit -m "hari-3"
-git push origin main:day-3
-git --no-pager log --oneline -8
+git commit -m "hari-4"
+git push origin main:day-4
+git --no-pager log --oneline -9
 ```
-Refresh GitHub, pilih branch day-3. Periksa commit hari-3 serta riwayat hari-1 dan hari-2. Tidak perlu merge atau force push. Catat hash aktual dan screenshot.
+Tidak perlu merge atau force push. Jangan push ke branch day-1, day-2 atau day-3. Catat hash yang benar-benar muncul.
 
-## 6. Alur kode untuk verifikasi lisan
-AlatFrame menampilkan form dan tabel Swing; AlatService memvalidasi teks dan membuat subclass Alat; AlatDao menjalankan SQL parameterized via PreparedStatement dan Koneksi. Tipe jenis di DB dipetakan menjadi AlatElektronik atau AlatNonElektronik. Model tetap menjaga nama dan stok dalam setter; denda dihitung secara polimorfis.
-Sebelum insert, DAO memeriksa ID/kode dengan SELECT parameterized, dan primary key database tetap mencegah duplikat yang terjadi bersamaan. Tidak ada SQL di form.
-GUI menggunakan SwingWorker untuk menjalankan pekerjaan database di luar UI thread.
-Catat bantuan AI pada template dan pahami kode untuk ujian lisan.
-
-## 7. Tes otomatis opsional jika Maven tersedia
+## Uji otomatis (opsional jika Maven CLI tersedia)
 ```powershell
 mvn test-compile
-java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day3SmokeTest
-java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day2SmokeTest
-java -cp target/classes id.ac.umk.siplab.Main
+java -cp "target/classes;target/test-classes" id.ac.umk.siplab.Day4SmokeTest
 ```
+Hasil workspace ada pada docs/hasil-uji-day4.txt. Tes kontrol transaksi memakai Connection tiruan dan tidak membuktikan perilaku MySQL aktual. GUI/MySQL harus diuji melalui laptop. Jelaskan dan pahami kode sendiri untuk ujian lisan serta catat bantuan AI pada template.
+
+## Perbaikan JDBC Day 4
+Aktifkan MySQL XAMPP. Salin db.properties dari proyek lama bila konfigurasi berbeda. Jalankan JALANKAN_SIPLAB.bat (internet diperlukan pada unduhan pertama, JDK 17+ harus tersedia di PATH). Tidak perlu impor ulang SQL.
+## Day 4 - Transaksi Peminjaman dan Pengembalian
+
+### Fitur yang dikembangkan
+- Transaksi peminjaman master-detail.
+- Validasi batas peminjaman mahasiswa dan dosen.
+- Perhitungan jatuh tempo otomatis.
+- Pengurangan dan pengembalian stok alat.
+- Perhitungan denda alat elektronik dan non-elektronik.
+- Validasi stok, tanggal, jumlah, dan nomor transaksi.
+- Pencegahan pengembalian ganda melalui antarmuka.
+- Pencarian dan filter transaksi.
+- Perlindungan jenis alat yang memiliki riwayat transaksi.
+- Implementasi JDBC commit dan rollback.
+- Perbaikan koneksi driver JDBC MySQL.
+
+### Hasil pengujian
+Pengujian fungsional dilakukan melalui GUI Java Swing dan pemeriksaan data melalui phpMyAdmin. Hasil pengujian menunjukkan bahwa fitur utama peminjaman, pengembalian, validasi, dan perhitungan denda berjalan sesuai skenario pengujian.
+
